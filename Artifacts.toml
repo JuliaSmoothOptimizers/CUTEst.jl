@@ -1,10 +1,10 @@
 [sifcollection]
-git-tree-sha1 = "1fa01d4c3b344b8cd32b8ef78c0abeac9bb9cce2"
+git-tree-sha1 = "a7840ca90f870474ec0ceafd23dac4a626569209"
 lazy = true
 
     [[sifcollection.download]]
-    sha256 = "ed40196167b6cd07a0f37c3d7238d14c2dd3450582f83ad7e8d36318db08c7d4"
-    url = "https://github.com/ralna/SIF/releases/download/v2026.6.14/sifcollection-2026.6.14.tar.gz"
+    sha256 = "f7d8b5b2f1d2da59fde0eaecb8c15b41cebf9f03c1c8db7984788803c2571c4c"
+    url = "https://github.com/ralna/SIF/releases/download/v2026.12.1/sifcollection-2026.12.1.tar.gz"
 
 [maros-meszaros]
 git-tree-sha1 = "8be9528187cd8b76df8791670a1160e8c232edcd"

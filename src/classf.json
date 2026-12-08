@@ -1646,7 +1646,61 @@
       "number": 8
     }
   },
+  "AIRCRFTA2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 5,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 5,
+      "number": 5
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "real",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 3,
+      "free": 5,
+      "number": 8
+    }
+  },
   "AIRCRFTB": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "fixed_vars",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "real",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 3,
+      "free": 5,
+      "number": 8
+    }
+  },
+  "AIRCRFTB2": {
     "constraints": {
       "can_choose": false,
       "equality": 0,
@@ -2159,7 +2213,61 @@
       "number": 200
     }
   },
+  "ARGTRIG2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 200,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 200,
+      "number": 200
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 200,
+      "number": 200
+    }
+  },
   "ARGTRIGLS": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 200,
+      "number": 200
+    }
+  },
+  "ARGTRIGLS2": {
     "constraints": {
       "can_choose": false,
       "equality": 0,
@@ -2591,6 +2699,60 @@
       "number": 57
     }
   },
+  "BA-L16": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 167436,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 167436,
+      "number": 167436
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 66462,
+      "number": 66462
+    }
+  },
+  "BA-L16LS": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 66462,
+      "number": 66462
+    }
+  },
   "BA-L1LS": {
     "constraints": {
       "can_choose": false,
@@ -2780,6 +2942,60 @@
       "number": 23769
     }
   },
+  "BA-L52": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 694346,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 694346,
+      "number": 694346
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 192627,
+      "number": 192627
+    }
+  },
+  "BA-L52LS": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 192627,
+      "number": 192627
+    }
+  },
   "BA-L73": {
     "constraints": {
       "can_choose": false,
@@ -2913,6 +3129,33 @@
       "fixed": 0,
       "free": 0,
       "number": 48
+    }
+  },
+  "BATCHC": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 12,
+      "ineq_above": 1,
+      "ineq_below": 60,
+      "ineq_both": 0,
+      "linear": 72,
+      "nonlinear": 1,
+      "number": 73
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "other",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 46,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 0,
+      "number": 46
     }
   },
   "BDEXP": {
@@ -4751,7 +4994,61 @@
       "number": 5000
     }
   },
+  "BRYBND2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 5000,
+      "number": 5000
+    }
+  },
   "BRYBNDNE": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 5000,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 5000,
+      "number": 5000
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 5000,
+      "number": 5000
+    }
+  },
+  "BRYBNDNE2": {
     "constraints": {
       "can_choose": false,
       "equality": 5000,
@@ -7368,6 +7665,87 @@
       "fixed": 0,
       "free": 134,
       "number": 134
+    }
+  },
+  "COLVILLE6": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 4,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 4,
+      "number": 4
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "other",
+    "origin": "modelling",
+    "regular": false,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 6,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 0,
+      "number": 6
+    }
+  },
+  "COLVILLE1": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 10,
+      "ineq_both": 0,
+      "linear": 10,
+      "nonlinear": 0,
+      "number": 10
+    },
+    "contype": "linear",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "other",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 5,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 0,
+      "number": 5
+    }
+  },
+  "COLVILLE2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 5,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 5,
+      "number": 5
+    },
+    "contype": "quadratic",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "other",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 15,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 0,
+      "number": 15
     }
   },
   "CONCON": {
@@ -11580,6 +11958,33 @@
       "fixed": 0,
       "free": 2000,
       "number": 2000
+    }
+  },
+  "EDENSCH2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "other",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 36,
+      "number": 36
     }
   },
   "EG1": {
@@ -21707,7 +22112,61 @@
       "number": 4
     }
   },
+  "KOWOSB2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 4,
+      "number": 4
+    }
+  },
   "KOWOSBNE": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 11,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 11,
+      "number": 11
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 4,
+      "number": 4
+    }
+  },
+  "KOWOSBNE2": {
     "constraints": {
       "can_choose": false,
       "equality": 11,
@@ -23514,6 +23973,33 @@
       "fixed": 0,
       "free": 123,
       "number": 123
+    }
+  },
+  "LRCOVTYPE": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "other",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 54,
+      "number": 54
     }
   },
   "LRIJCNN1": {
@@ -26864,6 +27350,114 @@
       "number": 9
     }
   },
+  "MNISTS0": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 60000,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 60000,
+      "number": 60000
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 494,
+      "number": 494
+    }
+  },
+  "MNISTS0LS": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 494,
+      "number": 494
+    }
+  },
+  "MNISTS5": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 60000,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 60000,
+      "number": 60000
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 494,
+      "number": 494
+    }
+  },
+  "MNISTS5LS": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 494,
+      "number": 494
+    }
+  },
   "MODBEALE": {
     "constraints": {
       "can_choose": false,
@@ -29834,6 +30428,33 @@
       "number": 11
     }
   },
+  "OSBORNE3": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 65,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 65,
+      "number": 65
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 11,
+      "number": 11
+    }
+  },
   "OSBORNEA": {
     "constraints": {
       "can_choose": false,
@@ -29862,6 +30483,33 @@
     }
   },
   "OSBORNEB": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "modelling",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 11,
+      "number": 11
+    }
+  },
+  "OSBORNEC": {
     "constraints": {
       "can_choose": false,
       "equality": 0,
@@ -35558,7 +36206,61 @@
       "number": 5000
     }
   },
+  "SBRYBND2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 5000,
+      "number": 5000
+    }
+  },
   "SBRYBNDNE": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 5000,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 5000,
+      "number": 5000
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 5000,
+      "number": 5000
+    }
+  },
+  "SBRYBNDNE2": {
     "constraints": {
       "can_choose": false,
       "equality": 5000,
@@ -37031,6 +37733,60 @@
     "derivative_order": 2,
     "has_internal_var": false,
     "objtype": "sum_of_squares",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 5000,
+      "number": 5000
+    }
+  },
+  "SSBRYBND2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 0,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 0,
+      "number": 0
+    },
+    "contype": "unc",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "sum_of_squares",
+    "origin": "academic",
+    "regular": true,
+    "variables": {
+      "bounded_above": 0,
+      "bounded_below": 0,
+      "bounded_both": 0,
+      "can_choose": false,
+      "fixed": 0,
+      "free": 5000,
+      "number": 5000
+    }
+  },
+  "SSBRYBNDN2": {
+    "constraints": {
+      "can_choose": false,
+      "equality": 5000,
+      "ineq_above": 0,
+      "ineq_below": 0,
+      "ineq_both": 0,
+      "linear": 0,
+      "nonlinear": 5000,
+      "number": 5000
+    },
+    "contype": "general",
+    "derivative_order": 2,
+    "has_internal_var": false,
+    "objtype": "none",
     "origin": "academic",
     "regular": true,
     "variables": {
