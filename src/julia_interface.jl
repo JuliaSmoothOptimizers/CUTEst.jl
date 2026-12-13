@@ -390,7 +390,7 @@ function NLPModels.jac_nln_coord!(
   bool = cutest_true
   i = 1
   ref_j = nlp.index
-  for j in nlp.meta.nln
+  for j in nlp.nln_jac_constraints
     ref_j[] = j
     ccifsg(
       T,

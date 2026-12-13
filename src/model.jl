@@ -6,6 +6,7 @@ mutable struct CUTEstModel{T} <: AbstractNLPModel{T, Vector{T}}
 
   jrows::Vector{Cint}
   jcols::Vector{Cint}
+  nln_jac_constraints::Vector{Cint}
 
   blin::Vector{T}
   clinrows::Vector{Cint}
@@ -241,11 +242,14 @@ function CUTEstModel{T}(
   csjp(T, libsif, status, this_nnzj, nnzj, jcols, jrows)
   cutest_error(status[])
 
-  # compute lin_nnzj and nln_nnzj
+  # csjp groups entries by constraint in the native Jacobian's order.
   lin_nnzj = 0
+  nln_jac_constraints = sizehint!(Cint[], ncon[] - nlin)
   for row in jrows
     if linear[row]
       lin_nnzj += 1
+    elseif isempty(nln_jac_constraints) || last(nln_jac_constraints) != row
+      push!(nln_jac_constraints, row)
     end
   end
   nln_nnzj = nnzj[] - lin_nnzj
@@ -261,7 +265,7 @@ function CUTEstModel{T}(
   i = 0
   nnzj_tmp = Ref{Cint}(nnzj[])
   x0 = Vector{T}(undef, nvar[])
-  for j in lin
+  for (row, j) in enumerate(lin)
     x0 .= zero(T)
     ccifsg(
       T,
@@ -270,7 +274,7 @@ function CUTEstModel{T}(
       nvar,
       Ref{Cint}(j),
       x0,
-      view(blin, j:j),
+      view(blin, row:row),
       nnzj_tmp,
       nvar,
       Jval,
@@ -280,7 +284,7 @@ function CUTEstModel{T}(
     for k = 1:nvar[]
       if Jval[k] != 0.0
         i += 1
-        clinrows[i] = j
+        clinrows[i] = row
         clincols[i] = Jvar[k]
         clinvals[i] = Jval[k]
       end
@@ -323,6 +327,7 @@ function CUTEstModel{T}(
     hcols,
     jrows,
     jcols,
+    nln_jac_constraints,
     blin,
     clinrows,
     clincols,

@@ -115,6 +115,26 @@ nlp = CUTEstModel("DIXMAANJ", "-param", "M=30")
 @assert nlp.meta.nvar == 90
 finalize(nlp)
 
+@testset "Reordered linear and nonlinear constraints" begin
+  for (lfirst, efirst, lvfirst) in ((false, true, true), (true, true, true), (false, false, false))
+    nlp = CUTEstModel{Float64}("HS114"; lfirst, efirst, lvfirst)
+    try
+      x = nlp.meta.x0
+      lin, nln = nlp.meta.lin, nlp.meta.nln
+      if !lfirst
+        @test lin != 1:nlp.meta.nlin
+      end
+      c, J = consjac(nlp, x)
+      @test cons_lin(nlp, x) ≈ c[lin]
+      @test cons_nln(nlp, x) ≈ c[nln]
+      @test jac_lin(nlp, x) ≈ J[lin, :]
+      @test jac_nln(nlp, x) ≈ J[nln, :]
+    finally
+      finalize(nlp)
+    end
+  end
+end
+
 @testset "Test decoding separately (issue #239)" begin
   problems = ["AKIVA", "ROSENBR", "ZANGWIL2"]
   for T in (Float32, Float64, Float128)
