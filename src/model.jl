@@ -206,7 +206,8 @@ function CUTEstModel{T}(
     lim[I] = Inf * lim[I]
   end
 
-  nlin = sum(linear)
+  lin = findall(linear .!= 0)
+  nlin = length(lin)
 
   nnzh = Ref{Cint}(0)
   nnzj = Ref{Cint}(0)
