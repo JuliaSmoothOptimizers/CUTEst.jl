@@ -33,7 +33,7 @@ end
 """
     CUTEstModel{T}(name, args...; kwargs...)
     CUTEstModel(name, args...; precision::Symbol=:double, decode::Bool=true,
-                verbose::Bool=false, efirst::Bool=true, lfirst::Bool=true, lvfirst::Bool=true)
+                verbose::Bool=false, efirst::Bool=true, lvfirst::Bool=true)
 
 Creates a `CUTEstModel` following the API of `NLPModels.jl`.
 This model must be finalized before creating a new one with the same `name` and precision `T`.
@@ -50,7 +50,6 @@ Finalize the current model by calling `finalize(nlp)` to avoid conflicts.
 - `decode::Bool`: Whether to call `sifdecoder`. Defaults to `true`.
 - `verbose::Bool`: If `true`, enables verbose output during the decoding process. Passed to `sifdecoder`.
 - `efirst::Bool`: If `true`, places equality constraints first.
-- `lfirst::Bool`: If `true`, places linear (or affine) constraints first.
 - `lvfirst::Bool`: If `true`, places nonlinear variables first.
 
 !!! warning
@@ -91,7 +90,6 @@ function CUTEstModel(
   decode::Bool = true,
   verbose::Bool = false,
   efirst::Bool = true,
-  lfirst::Bool = true,
   lvfirst::Bool = true,
 )
   if precision == :single
@@ -103,7 +101,7 @@ function CUTEstModel(
   else
     error("The $precision precision is not supported.")
   end
-  return CUTEstModel{T}(name, args...; decode, verbose, efirst, lfirst, lvfirst)
+  return CUTEstModel{T}(name, args...; decode, verbose, efirst, lvfirst)
 end
 
 function CUTEstModel{T}(
@@ -112,7 +110,6 @@ function CUTEstModel{T}(
   decode::Bool = true,
   verbose::Bool = false,
   efirst::Bool = true,
-  lfirst::Bool = true,
   lvfirst::Bool = true,
 ) where {T <: Union{Float32, Float64, Float128}}
   sifname = (length(name) < 4 || name[(end - 3):end] != ".SIF") ? "$name.SIF" : name
@@ -174,9 +171,9 @@ function CUTEstModel{T}(
   linear = Vector{Bool}(undef, ncon[])
 
   if ncon[] > 0
-    e_order = efirst ? Ref{Cint}(1) : Ref{Cint}(0)
-    l_order = lfirst ? Ref{Cint}(1) : Ref{Cint}(0)
-    v_order = lvfirst ? Ref{Cint}(1) : Ref{Cint}(0)
+    e_order = efirst ? Ref{Cint}(1) : Ref{Cint}(2)
+    l_order = Ref{Cint}(2)  # nonlinear constraints should come before linear constraints
+    v_order = lvfirst ? Ref{Cint}(1) : Ref{Cint}(2)
     # Equality constraints first, linear constraints first, nonlinear variables first.
     csetup(
       T,
@@ -261,6 +258,7 @@ function CUTEstModel{T}(
   i = 0
   nnzj_tmp = Ref{Cint}(nnzj[])
   x0 = Vector{T}(undef, nvar[])
+  j_lin = 1
   for j in lin
     x0 .= zero(T)
     ccifsg(
@@ -270,7 +268,7 @@ function CUTEstModel{T}(
       nvar,
       Ref{Cint}(j),
       x0,
-      view(blin, j:j),
+      view(blin, j_lin:j_lin),
       nnzj_tmp,
       nvar,
       Jval,
@@ -280,11 +278,12 @@ function CUTEstModel{T}(
     for k = 1:nvar[]
       if Jval[k] != 0.0
         i += 1
-        clinrows[i] = j
+        clinrows[i] = j_lin
         clincols[i] = Jvar[k]
         clinvals[i] = Jval[k]
       end
     end
+    j_lin += 1
   end
 
   # Remove references
@@ -310,7 +309,7 @@ function CUTEstModel{T}(
     ucon = cu,
     nnzj = nnzj,
     nnzh = nnzh,
-    lin = lin,
+    nlin = nlin,
     lin_nnzj = lin_nnzj,
     nln_nnzj = nln_nnzj,
     name = splitext(name)[1],
