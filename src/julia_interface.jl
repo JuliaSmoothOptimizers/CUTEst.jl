@@ -325,16 +325,34 @@ function NLPModels.jac_nln_structure!(
   cols::AbstractVector{<:Integer},
 ) where {T}
   @lencheck nlp.meta.nln_nnzj rows cols
+  # Use the same ccifsg loop as jac_nln_coord! so that both return entries in the same order.
+  ci = nlp.f
+  ref_j = nlp.index
   k = 1
-  for index in eachindex(nlp.jrows)
-    jr = nlp.jrows[index]
-    if jr in nlp.meta.nln
-      offset = count(x < nlp.jrows[index] for x in nlp.meta.lin)
-      rows[k] = jr - offset
-      cols[k] = nlp.jcols[index]
+  for (i, j) in enumerate(nlp.meta.nln)
+    ref_j[] = j
+    ccifsg(
+      T,
+      nlp.libsif,
+      nlp.status,
+      nlp.nvar,
+      ref_j,
+      nlp.meta.x0,
+      ci,
+      nlp.nnzj,
+      nlp.nvar,
+      nlp.Jval,
+      nlp.Jvar,
+      cutest_true,
+    )
+    cutest_error(nlp.status[])
+    for l = 1:nlp.nnzj[]
+      rows[k] = i
+      cols[k] = nlp.Jvar[l]
       k += 1
     end
   end
+  @assert k - 1 == nlp.meta.nln_nnzj "Mismatch in nonlinear constraint sparsity pattern size"
   return rows, cols
 end
 
@@ -412,7 +430,7 @@ function NLPModels.jac_nln_coord!(
       i += 1
     end
   end
-  vals[i:end] .= zero(T)
+  @assert i - 1 == nlp.meta.nln_nnzj "Mismatch in nonlinear constraint Jacobian size"
   increment!(nlp, :neval_jac_nln)
   return vals
 end
