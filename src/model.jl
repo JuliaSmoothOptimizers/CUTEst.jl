@@ -261,6 +261,7 @@ function CUTEstModel{T}(
   i = 0
   nnzj_tmp = Ref{Cint}(nnzj[])
   x0 = Vector{T}(undef, nvar[])
+  j_lin = 1
   for j in lin
     x0 .= zero(T)
     ccifsg(
@@ -270,7 +271,7 @@ function CUTEstModel{T}(
       nvar,
       Ref{Cint}(j),
       x0,
-      view(blin, j:j),
+      view(blin, j_lin:j_lin),
       nnzj_tmp,
       nvar,
       Jval,
@@ -280,11 +281,12 @@ function CUTEstModel{T}(
     for k = 1:nvar[]
       if Jval[k] != 0.0
         i += 1
-        clinrows[i] = j
+        clinrows[i] = j_lin
         clincols[i] = Jvar[k]
         clinvals[i] = Jval[k]
       end
     end
+    j_lin += 1
   end
 
   # Remove references
