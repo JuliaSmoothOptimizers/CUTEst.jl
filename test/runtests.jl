@@ -62,6 +62,7 @@ include("coverage.jl")
 include("multiple_precision.jl")
 include("test_allocations.jl")
 include("test_counters.jl")
+include("test_lfirst.jl")
 
 for problem in problems
   for T in (Float32, Float64, Float128)
